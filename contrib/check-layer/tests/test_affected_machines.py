@@ -73,7 +73,7 @@ LAYER = {
     "recipes-x/tee/tee.bb": 'COMPATIBLE_MACHINE ?= "invalid"\nCOMPATIBLE_MACHINE:socb = "socb"\nT = "1"\n',
     "recipes-x/none/none.bb": 'COMPATIBLE_MACHINE = "(nosuchsoc)"\nN = "1"\n',
     "README.md": "readme\n",
-    "dynamic-layers/other/recipes-y/y.bbappend": 'Y = "1"\n',
+    "dynamic-recipes/other/recipes-y/y.bbappend": 'Y = "1"\n',
 }
 
 
@@ -373,18 +373,18 @@ class Select(unittest.TestCase):
         self.assertEqual(j["ignored"], ["README.md"])
 
     def test_dynamic_layer_is_reported_untested(self):
-        self.layer.edit("dynamic-layers/other/recipes-y/y.bbappend", 'Y = "1"', 'Y = "2"')
+        self.layer.edit("dynamic-recipes/other/recipes-y/y.bbappend", 'Y = "1"', 'Y = "2"')
         self.layer.commit()
         j = self.layer.select()
         self.assertEqual(j["machines"], [])
-        self.assertEqual(j["untested"], ["dynamic-layers/other/recipes-y/y.bbappend"])
+        self.assertEqual(j["untested"], ["dynamic-recipes/other/recipes-y/y.bbappend"])
 
     def test_move_into_a_dynamic_layer_is_a_removal(self):
-        self.layer.git("mv", "recipes-x/bar", "dynamic-layers/other/recipes-x-bar")
+        self.layer.git("mv", "recipes-x/bar", "dynamic-recipes/other/recipes-x-bar")
         self.layer.commit()
         j = self.layer.select()
         self.assertEqual(j["reached"], ["b1"])
-        self.assertEqual(j["untested"], ["dynamic-layers/other/recipes-x-bar/bar.bb"])
+        self.assertEqual(j["untested"], ["dynamic-recipes/other/recipes-x-bar/bar.bb"])
 
     def test_removed_lines_count(self):
         self.layer.edit("recipes-x/foo/foo.bb", 'SRC_URI:append:soca = " file://fix.patch"\n', "")

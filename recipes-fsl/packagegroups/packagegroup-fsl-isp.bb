@@ -9,9 +9,9 @@ PACKAGE_ARCH = "${MACHINE_ARCH}"
 inherit packagegroup
 
 ISP_PKGS ?= ""
-# isp-imx and basler-camera are in dynamic-layers/openembedded-layer.
+# isp-imx and basler-camera are in dynamic-recipes/meta-oe.
 ISP_PKGS:mx8mp-nxp-bsp = "\
-    ${@bb.utils.contains('BBFILE_COLLECTIONS', 'openembedded-layer', 'isp-imx basler-camera', '', d)} \
+    ${@bb.utils.have_layer('meta-oe', d, 'isp-imx basler-camera', '')} \
     kernel-module-isp-vvcam \
 "
 RDEPENDS:${PN} = "\

@@ -59,7 +59,7 @@ PACKAGECONFIG:remove = "eigen"
 PACKAGECONFIG:append = " \
     dnn \
     text \
-    ${@bb.utils.contains('BBFILE_COLLECTIONS', 'qt6-layer', 'qt6', '', d)} \
+    ${@bb.utils.have_layer('meta-qt6', d, 'qt6', '')} \
     ${PACKAGECONFIG_OPENCL} \
 "
 
