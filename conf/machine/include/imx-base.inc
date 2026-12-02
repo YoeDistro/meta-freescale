@@ -120,7 +120,7 @@ UBOOT_PROVIDES_BOOT_CONTAINER:mx95-mainline-bsp = "1"
 # Upstream TF-A recipe resides in the meta-arm layer and in maintained by OE
 # community. Therefore, in order to add upstream TF-A - additional layer has
 # to be included in the bblayers.con file. Compatible machines are added to
-# this layer via dynamic-layers mechanism.
+# this layer via the dynamic-recipes mechanism.
 #
 # NOTE: Current upstream TF-A version (v2.7) does not support HAB feature of
 # i.MX8M family. If the upstream TF-A version is chosen, then HAB will not be
@@ -842,6 +842,10 @@ TOOLCHAIN_HOST_TASK:append:imx-generic-bsp = " \
 "
 
 SECO_FIRMWARE_NAME:mx943-generic-bsp ?= "mx94${IMX_SOC_REV_LOWER}-ahab-container.img"
+
+# Needs gbm_bo_create_with_modifiers2() API which is not
+# implemented in imx GL driver implementation
+COMPATIBLE_HOST:pn-xdg-desktop-portal-wlr:imxgpu = "(null)"
 
 # Allow meta-imx to add NIP devices information until upstreamed.
 include conf/machine/include/imx-base-extend.inc

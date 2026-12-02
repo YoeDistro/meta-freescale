@@ -133,6 +133,14 @@ FSL_EULA_FILE_MD5SUMS = "\
 # The checksum for the EULA in the layer
 FSL_EULA_FILE_MD5SUM ?= "${FSL_EULA_FILE_MD5SUM_LA_OPT_NXP_SOFTWARE_LICENSE_V64.2}"
 
+# The EULA shipped by meta-freescale; layers with their own EULA can override it
+FSL_EULA_FILE ??= "${LAYERDIR_meta-freescale}/EULA"
+
+# Defaults for recipes from other layers that fetch from the NXP mirror
+# (meta-freescale's own recipes get them from conf/layervars.conf)
+IMX_MIRROR ??= "https://www.nxp.com/lgfiles/NMG/MAD/YOCTO/"
+FSL_MIRROR ??= "${IMX_MIRROR}"
+
 LIC_FILES_CHKSUM_LAYER ?= "file://${FSL_EULA_FILE};md5=${FSL_EULA_FILE_MD5SUM}"
 LIC_FILES_CHKSUM_LAYER[vardepsexclude] += "FSL_EULA_FILE"
 # The EULA text is shipped by the layer (FSL_EULA_FILE), not the recipe source
